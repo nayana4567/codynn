@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Know Your vehicle</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      color: aliceblue;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      background: url(red) no-repeat center center/cover;
+      padding: 1rem;
+    }
+
+    #line {
+      margin-top: 1rem;
+      padding: 0.5rem;
+      width: 100%;
+      text-align: center;
+      background-color: rgba(61, 57, 57, 0.6);
+      text-shadow: 2px 2px 10px rgb(255, 136, 0);
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+    }
+
+    .sbox {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    #text {
+      width: 100%;
+      height: 50px;
+      font-size: 1.2rem;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      background: transparent;
+      transition: all 0.3s;
+    }
+
+    #text:focus {
+      background-color: rgba(255, 153, 0, 0.687);
+    }
+
+    #btn {
+      width: 60%;
+      height: 40px;
+      font-size: 1.1rem;
+      background: transparent;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-shadow: 2px 2px 5px rgb(255, 136, 0);
+      border-radius: 8px;
+    }
+
+    #btn:active {
+      transform: scale(0.9);
+    }
+
+    #box {
+      width: 100%;
+      max-width: 1000px;
+      min-height: 300px;
+      margin: 2rem auto;
+      background-color: rgba(75, 68, 59, 0.687);
+      color: #fff;
+      padding: 1rem;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    #content {
+      flex: 1 1 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 1rem;
+    }
+
+    #wallpaper img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    #poster-ratings {
+      width: 100%;
+      max-width: 700px;
+      margin: 1rem auto;
+      padding: 1rem;
+      font-size: 1.2rem;
+      text-align: center;
+      background-color: rgba(75, 68, 59, 0.687);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      #box {
+        flex-direction: column-reverse;
+        align-items: center;
+      }
+      #btn {
+        width: 80%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #text {
+        font-size: 1rem;
+      }
+      #poster-ratings {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="line">
+    <marquee><h1>KNOW YOUR VEHICLE</h1></marquee>
+  </div>
+
+  <div class="sbox">
+    <input type="text" id="text" placeholder="Enter Vehicle name">
+    <button id="btn">Click</button>
+  </div>
+
+  <div id="box">
+    <div id="content">
+      <span id="vehicle name">----</span>
+      <span id="brand">----</span>
+      <span id="price">----</span>
+      <span id="model">----</span>
+      <span id="colors">----</span>
+      <span id="Engine capcity">----</span>
+      <span id="Milage">----</span>
+      <span id="Transmission">----</span>
+      <span id="kerb weight">----</span>
+      <span id="Fuel tank capcity">----</span>
+    </div>
+    <div id="wallpaper">____</div>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", () => {
+      const read_movie = document.getElementById("text").value.trim();
+      if (!read_movie) {
+        alert("Please enter a  vehicle name!");
+        return;
+      }
+
+      fetch(''https://vehicledatabases.com/vehicle-specifications-api
+        .then(res => res.json())
+        .then(data => {
+          if (data.Response === "False") {
+            document.getElementById("box").innerHTML = `<p>Movie not found!</p>`;
+            return;
+          }
+          document.getElementById("Vehicle name").innerHTML = `Vehicle name: ${data.Vehicle name}`;
+          document.getElementById("Brand").innerHTML = `Brand: ${data.Brand}`;
+          document.getElementById("Price").innerHTML = `rice: ${data.Price}`;
+          document.getElementById("model").innerHTML = `model: ${data.model}`;
+          document.getElementById("colors").innerHTML = `Runtime: ${data.colors}`;
+          
+ document.getElementById("engine capacity ").innerHTML = `Engine Capacity: ${data.Engine Capacity}`;
+          document.getElementById("mileage").innerHTML = `Mileage: ${data.Mileage}`;
+          document.getElementById("transmission").innerHTML = `Writer: ${data.Transimission}`;
+          document.getElementById("kerb weight").innerHTML = `Kerb Weight: ${data.Kerb Weight}`;
+          document.getElementById("Seat height").innerHTML = `Seat height: ${data.Seat height}`;
+          document.getElementById("wallpaper").innerHTML = `<img src="${data.Poster}" alt=" vehicle Poster">`;
+        })
+        .catch(error => {
+          document.getElementById("box").innerHTML = `<p>Error: ${error}</p>`;
+        });
+    });
+  </script>
+</body>
+</html>
